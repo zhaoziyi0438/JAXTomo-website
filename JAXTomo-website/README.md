@@ -18,7 +18,7 @@ Visit http://localhost:8000.
 2. Upload the contents of this directory to the repository root, including `.github/workflows/deploy.yml`.
 3. In the GitHub repository, select **Settings → Pages → Build and deployment → Source: GitHub Actions**.
 4. Push the files to `main`. The included workflow deploys the site automatically.
-5. Find the public address under **Settings → Pages** (typically `https://YOUR_USERNAME.github.io/JAXTomo-website/`).
+5. Find the public address under **Settings → Pages** (typically `https://zhaoziyi0438.github.io/JAXTomo-website/`).
 
 Alternatively, copy these files into a `docs/` directory in your existing JAXTomo repository, and select **Deploy from a branch → main → /docs** in Pages settings. (Do not use both deployment methods simultaneously.)
 
