@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#07131f" />
+  <meta name="description" content="JAXTomo — differentiable 3D seismic travel-time tomography in JAX. Explore Eikonal forward modeling, custom adjoints, and velocity inversion." />
+  <title>JAXTomo — Differentiable Seismic Tomography</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header" id="top">
+    <div class="shell navbar">
+      <a class="brand" href="#top" aria-label="JAXTomo home"><span class="brand-mark">◈</span><span>JAX<span class="brand-light">Tomo</span></span><span class="brand-version">RESEARCH SOFTWARE</span></a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation">☰</button>
+      <nav id="navigation" class="navigation" aria-label="Main navigation">
+        <a href="#overview">Overview</a><a href="#method">Method</a><a href="#explorer">Explorer</a><a href="#workflow">Workflow</a><a href="#start">Get started</a>
+      </nav>
+      <a class="header-cta" href="#start">Explore the project <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <section class="hero shell" id="overview">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> OPEN RESEARCH · COMPUTATIONAL SEISMOLOGY</div>
+        <h1>See beneath<br />the <em>surface.</em></h1>
+        <p class="lead">Differentiable seismic tomography, built with JAX. From first-arrival travel times to high-resolution images of Earth's interior.</p>
+        <div class="hero-buttons"><a class="button primary" href="#method">Explore the method <span>↗</span></a><a class="button secondary" href="#start">Get started <span>→</span></a></div>
+        <div class="hero-meta"><span><b>3D</b> Eikonal modeling</span><i></i><span><b>JAX</b> automatic differentiation</span><i></i><span><b>P + S</b> wave tomography</span></div>
+      </div>
+      <div class="hero-art"><div class="art-top"><span class="tiny-dot"></span> EARTH MODEL / ILLUSTRATIVE VIEW <span>FIG 01</span></div><canvas id="heroCanvas" width="670" height="570" aria-label="Illustrative layered 3D velocity volume with seismic rays" role="img"></canvas><div class="art-bottom"><span>V<sub>P</sub> / V<sub>S</sub> STRUCTURE</span><span class="legend-gradient"></span><span>LOW → HIGH</span></div></div>
+      <div class="hero-number" aria-hidden="true">01 / 05</div>
+    </section>
+    <section class="ticker" aria-label="Technical highlights"><div>TRAVEL-TIME TOMOGRAPHY <span>✳</span> DIFFERENTIABLE PHYSICS <span>✳</span> FAST SWEEPING <span>✳</span> CUSTOM VJP <span>✳</span> 3D VELOCITY INVERSION <span>✳</span> JAX-POWERED COMPUTATION <span>✳</span></div></section>
+    <section class="section shell method" id="method"><div class="section-heading"><div><p class="kicker">01 / THE METHOD</p><h2>Physics at the core.<br /><span>Gradients by design.</span></h2></div><p>JAXTomo connects an Eikonal travel-time solver with differentiable inversion. Each component is designed around the physics of first-arrival wave propagation.</p></div>
+      <div class="method-grid">
+        <article class="method-card major"><div class="card-index">01 · FORWARD MODEL</div><div class="equation">|∇T(x)| = <span>s(x)</span></div><h3>3D Eikonal equation</h3><p>Compute first-arrival travel-time fields from seismic sources on a structured 3D grid, using a Godunov upwind discretization and iterative sweeping.</p><div class="card-foot">ANISOTROPIC GRID SPACING <span>↗</span></div></article>
+        <article class="method-card"><div class="card-index">02 · DIFFERENTIATION</div><div class="icon-abstract">∂</div><h3>Custom backward pass</h3><p>Propagate travel-time sensitivities back toward the velocity field with a custom vector–Jacobian product (VJP).</p><div class="card-foot">ADJOINT SENSITIVITIES <span>↗</span></div></article>
+        <article class="method-card"><div class="card-index">03 · INVERSE PROBLEM</div><div class="icon-abstract">∇</div><h3>Regularized inversion</h3><p>Fit observed P- and S-wave arrivals while controlling model roughness and departures from a reference model.</p><div class="card-foot">OPTIMIZATION + PRIOR INFORMATION <span>↗</span></div></article>
+      </div>
+      <div class="math-banner"><div><span class="mini-label">A DIFFERENTIABLE OBJECTIVE</span><p>Data misfit <b>+</b> model smoothing <b>+</b> reference damping</p></div><div class="math-code">ℒ(m) = ℒ<sub>data</sub> + λ<sub>s</sub> ℒ<sub>smooth</sub> + λ<sub>d</sub> ℒ<sub>damp</sub></div></div>
+    </section>
+    <section class="section explorer-section" id="explorer"><div class="shell"><div class="section-heading"><div><p class="kicker">02 / MODEL EXPLORER</p><h2>Inside the<br /><span>velocity field.</span></h2></div><p>Explore a synthetic cross-section to see how seismic velocity anomalies appear in tomographic images. These are illustrative data, not inversion results.</p></div>
+      <div class="explorer-panel"><div class="explorer-toolbar"><div><span class="live-indicator"></span><b>SYNTHETIC MODEL VIEWER</b><small>DEMONSTRATION DATA</small></div><div class="switcher" role="group" aria-label="Choose property"><button type="button" class="active" data-mode="vp" aria-pressed="true">V<sub>P</sub></button><button type="button" data-mode="vs" aria-pressed="false">V<sub>S</sub></button><button type="button" data-mode="ratio" aria-pressed="false">V<sub>P</sub>/V<sub>S</sub></button></div></div>
+      <div class="plot-layout"><div class="plot-wrap"><div class="plot-title">WEST <span>MODEL TRANSECT · 80 KM</span> EAST</div><canvas id="sliceCanvas" width="1080" height="450" role="img" aria-label="Synthetic seismic velocity cross-section"></canvas><div class="axis-label">DISTANCE ALONG PROFILE (KM)</div></div><div class="plot-sidebar"><div class="metric"><span>DISPLAYED PROPERTY</span><strong id="propertyName">P-wave velocity</strong><p id="propertyInfo">Synthetic Vp field in km/s</p></div><div class="metric"><span>DEPTH RANGE</span><strong>0–20 km</strong><p>Illustrative 2D cross-section</p></div><div class="metric"><span>COLOR SCALE</span><div class="vertical-scale"></div><div class="scale-values"><span id="scaleLow">4.5 km/s</span><span id="scaleHigh">7.0 km/s</span></div></div><p class="explorer-disclaimer">Illustrative visualization only. Not a benchmark, measured dataset, or validated JAXTomo output.</p></div></div></div>
+    </div></section>
+    <section class="section shell" id="workflow"><div class="section-heading"><div><p class="kicker">03 / THE WORKFLOW</p><h2>From arrivals<br /><span>to answers.</span></h2></div><p>A clear computational path from seismic observations to structurally interpretable subsurface models.</p></div>
+      <div class="steps"><article><span class="step-num">01</span><div class="step-symbol">⌁</div><h3>Observe</h3><p>Prepare station and event geometry and measured P/S arrival-time picks.</p></article><article><span class="step-num">02</span><div class="step-symbol">◉</div><h3>Predict</h3><p>Solve the 3D Eikonal equation and interpolate travel times at observation locations.</p></article><article><span class="step-num">03</span><div class="step-symbol">↗</div><h3>Differentiate</h3><p>Backpropagate data residuals through interpolated travel times and the Eikonal solver.</p></article><article><span class="step-num">04</span><div class="step-symbol">▥</div><h3>Invert</h3><p>Optimize P- and S-wave velocity fields with smoothing and damping constraints.</p></article></div>
+    </section>
+    <section class="section feature-section"><div class="shell feature-layout"><div><p class="kicker">04 / RESEARCH APPLICATIONS</p><h2>Built for complex<br /><span>Earth structures.</span></h2><p class="feature-intro">A flexible research foundation for exploring how seismic wave arrivals constrain three-dimensional subsurface heterogeneity.</p><div class="use-list"><div><span>01</span><p>Regional and local-earthquake travel-time tomography</p></div><div><span>02</span><p>Velocity anomalies near active faults and earthquake source regions</p></div><div><span>03</span><p>Sensitivity analysis, resolution testing, and synthetic experiments</p></div></div></div><div class="diagram"><div class="diagram-header">TRAVEL-TIME GRADIENT PATH <span>FIG 02</span></div><svg viewBox="0 0 520 340" role="img" aria-label="Diagram linking observations, travel times, and velocity gradient"><defs><linearGradient id="lineG" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#49cbbb"/><stop offset="1" stop-color="#d6e98b"/></linearGradient></defs><g stroke="#334658" stroke-width="1" fill="none"><path d="M28 170H492" stroke-dasharray="4 8"/><path d="M260 30V310" stroke-dasharray="4 8"/></g><g stroke="url(#lineG)" stroke-width="2" fill="none"><path d="M112 170H188"/><path d="M332 170H408"/></g><g fill="#101e2b" stroke="#7898a9"><rect x="20" y="126" width="124" height="88" rx="8"/><rect x="188" y="126" width="144" height="88" rx="8"/><rect x="376" y="126" width="124" height="88" rx="8"/></g><g fill="#eaf7f5" font-size="15" font-family="sans-serif" text-anchor="middle"><text x="82" y="159">Observed</text><text x="82" y="180">arrivals</text><text x="260" y="159">Travel-time</text><text x="260" y="180">solver</text><text x="438" y="159">Velocity</text><text x="438" y="180">model</text></g><g fill="#8ce0c8" font-size="10" font-family="monospace" text-anchor="middle"><text x="82" y="197">t_obs</text><text x="260" y="197">T(x)</text><text x="438" y="197">v(x)</text></g><path d="M437 244V267H260V217" stroke="#d6e98b" fill="none" stroke-width="2" stroke-dasharray="5 5"/><text x="348" y="286" fill="#d6e98b" font-size="11" font-family="monospace">GRADIENT ∂ℒ/∂v</text><text x="260" y="82" fill="#8ba4b1" font-size="11" font-family="monospace" text-anchor="middle">DIFFERENTIABLE COMPUTATION</text></svg><div class="diagram-note">Schematic computational graph · conceptual, not a literal code trace.</div></div></div></section>
+    <section class="section shell start" id="start"><div class="start-card"><div class="start-content"><p class="kicker">05 / GET STARTED</p><h2>Start exploring<br /><span>JAXTomo.</span></h2><p>Use this site as a starting point for the research project. Add the actual repository URL and verified installation commands when publishing the source code.</p><div class="terminal"><div class="terminal-bar"><span class="dots"><i></i><i></i><i></i></span> QUICK START · REPOSITORY TEMPLATE <button id="copyCmd" aria-label="Copy setup commands">COPY</button></div><pre><code><span class="comment"># Replace YOUR_USERNAME and verify your project layout</span>
+git clone https://github.com/YOUR_USERNAME/JAXTomo.git
+cd JAXTomo
+<span class="comment"># Follow the installation instructions in your repository</span></code></pre></div><div class="start-links"><a class="button primary" href="https://docs.github.com/en/pages/quickstart" target="_blank" rel="noopener noreferrer">GitHub Pages guide ↗</a><a class="button secondary" href="https://jax.readthedocs.io/en/latest/" target="_blank" rel="noopener noreferrer">Learn about JAX ↗</a></div></div><div class="start-decoration" aria-hidden="true"><span>J</span><span>A</span><span>X</span><span>∇</span></div></div></section>
+  </main>
+  <footer class="footer"><div class="shell footer-inner"><div><a class="brand" href="#top"><span class="brand-mark">◈</span>JAX<span class="brand-light">Tomo</span></a><p>Differentiable tools for imaging the Earth.</p></div><div class="footer-right"><span>RESEARCH SOFTWARE · WEBSITE TEMPLATE</span><span>© <span id="year">2026</span> JAXTomo</span><a href="#top">BACK TO TOP ↑</a></div></div></footer>
+  <script src="assets/main.js" defer></script>
+</body>
+</html>
