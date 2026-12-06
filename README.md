@@ -1,0 +1,4 @@
+# JAXTomo — three-slide showcase
+Replace the existing website index.html and assets/styles.css, assets/main.js (and optionally favicon.svg) in the same directory currently deployed by GitHub Pages. Keep your existing workflow unchanged. Open index.html locally to preview. Auto-advance is 8.5 seconds; modify SLIDE_INTERVAL in assets/main.js. Pause, next/previous, navigation buttons and arrow keys are supported; choosing a velocity property pauses the slideshow. Reduced-motion users start paused.
+
+All displayed geology and models are synthetic conceptual illustrations, not actual inversion results. The ratio is calculated from the synthetic Vp and Vs. The Roma gradient uses 17 sampled RGB triplets from Fabio Crameri's Scientific Colour Maps (https://www.fabiocrameri.ch/colourmaps/), table at https://raw.githubusercontent.com/callumrollo/cmcrameri/main/cmcrameri/cmaps/roma.txt, with linear interpolation. Both the figures and colorbars share these samples.
